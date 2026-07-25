@@ -10,6 +10,26 @@ or conflict with the desktop package set. Instead this uses a simple userspace
 Python loop: screenshot the Wayland desktop with `grim`, then push it to the
 TFT over SPI with `adafruit_rgb_display`.
 
+## Quick setup (one script)
+
+Instead of doing steps 2-10 below by hand, download
+[`setup.sh`](./setup.sh) and run it on the Pi:
+
+```bash
+curl -O https://raw.githubusercontent.com/Creeperprol/pi-zero-tft-mirror/main/setup.sh
+sudo bash setup.sh
+sudo reboot
+```
+
+Or copy it onto the SD card's boot partition (the `bootfs` drive visible
+on your computer after flashing) before first boot, then run it over SSH
+once the Pi is up. It's idempotent — safe to re-run.
+
+It handles: enabling SPI, installing the desktop, Python env, the mirror
+script, low-resolution output, the auto-start service, and performance
+tuning. You still need to **wire the TFT by hand** (see below) — no
+software can do that part for you.
+
 ## Hardware
 
 - Raspberry Pi Zero W
